@@ -1,0 +1,354 @@
+{% extends "portfolio/base.html" %}
+{% block content %}
+
+<div class="loader-bg">
+    <div class="svg-loader">
+        <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="45" />
+        </svg>
+    </div>
+</div>
+
+<!-- START BANNER -->
+<section class="section slide1 p-0" id="home">
+    <div class="slider-area" id="slider-area">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-12 col-md-6 col-lg-4 offset-lg-2 text-md-center text-lg-left wow fadeInLeft content-margin" data-wow-duration="1.5s" data-wow-delay="1.2s">
+                    <div class="area-heading text-center text-lg-left">
+                        <h1 class="main-font text-white font-weight-bold mb-4">Hi I’m <span class="d-block text-red">{{settings.cover_title}}</span></h1>
+                        <p class="text-white alt-font mb-5">{{settings.cover_desc}} </p>
+                        <a href="#portfolio-area" class="scroll btn btn-medium btn-rounded btn-trans-white mb-5">My Work</a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-6 image-order wow fadeInRight" data-wow-duration="1.5s" data-wow-delay="1.2s">
+                    <div class="slider-image">
+                        {% load static %}
+                        <img alt="Slider-Image" src="{% static 'portfolio/img/amalkhalil.jpeg '%}" >
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Author Skills -->
+        <div class="author-skills bg-red">
+            <div class="container">
+                <div class="row text-center text-lg-left">
+                    <!-- First Skill -->
+                    {% for service in services %}
+                    <div class="col-12 col-md-4 about-media wow zoomIn" data-wow-duration="1.5s" data-wow-delay="1.2s">
+                        <span class="about-icon"><a href="#"><i class="{{service.icon}}"></i></a></span>
+                        <h4 class="small-heading main-font">{{service.title}}</h4>
+                        <p class="small-text alt-font">{{service.desc}}</p>
+                    </div>
+                   {% endfor %}
+                    <!-- Second Skill -->
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- END BANNER -->
+
+<!-- START ABOUT -->
+<section id="about">
+    <div class="container">
+        <div class="row align-items-center">
+            <!-- About Video -->
+            <div class=" col-sm-12 col-md-6 img-sec mt-5 mt-md-0 wow fadeIn order-2 order-md-1" data-wow-duration="1.5s" data-wow-delay=".5s">
+                <div class="red_rectangle"></div>
+                <div class="about_img position-relative">
+                    <img src="creative-designer/images/about-img.jpg" alt="About Image">
+                    <a data-fancybox="video" href="https://www.youtube.com/watch?v=7e90gBu4pas" class="video-play-button position-absolute">
+                        <i class="las la-play"></i>
+                    </a>
+                </div>
+            </div>
+            <!-- Content -->
+            <div class="col-sm-12 col-md-6 pl-md-5 wow fadeInRight order-1 order-md-1" data-wow-duration="1.5s" data-wow-delay=".5s">
+                <div class="about-heading">
+                    <p class="text-small alt-font text-red">My Success Story</p>
+                    <h1 class="heading margin_heading main-font">{{settings.about_title}}</h1>
+                    <p class="info">{{settings.about_desc}}</p>
+                    <p class="info my-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc mauris arcu. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc mauris arcu.</p>
+                    <a href="#" class="scroll btn btn-medium btn-rounded btn-trans-white mt-2">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- END ABOUT -->
+
+<!-- START STATS -->
+<section class="stats-sec pt-0" id="stats-sec">
+    <div class="container">
+        <div class="row circular-wrap text-center">
+            <!-- First Circle -->
+            <div class="col-12 col-lg-4 wow bounceIn">
+                <div id="circle" class="circle" data-value="0.77">
+                    <h6 class="counter-num">257%</h6>
+                </div>
+                <h4 class="stats-heading">Web Design</h4>
+                <p class="stats-para">Lorem ipsum dolor sit amet.</p>
+            </div>
+            <!-- Second Circle -->
+            <div class="col-12 col-lg-4 wow bounceIn wrap-2">
+                <div id="circletwo" class="circle" data-value="0.96">
+                    <h6 class="counter-num">96%</h6>
+                </div>
+                <h4 class="stats-heading">Marketing</h4>
+                <p class="stats-para">Lorem ipsum dolor sit amet.</p>
+            </div>
+            <!-- Third Circle -->
+            <div class="col-12 col-lg-4 wow bounceIn">
+                <div id="circlethree" class="circle" data-value="0.75">
+                    <h6 class="counter-num">317%</h6>
+                </div>
+                <h4 class="stats-heading">Clients Worldwide</h4>
+                <p class="stats-para">Lorem ipsum dolor sit amet.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- END STATS -->
+
+<!-- START PORTFOLIO -->
+<section class="portfolio" id="portfolio-area">
+    <div id="project-sec" class="project-sec">
+        <div class="projects owl-carousel owl-theme no-gutters">
+
+            <!-- Item-1: Gesture Controlled Virtual Mouse and Voice Assistant -->
+            <div class="item project-area">
+                <div class="project-img order-1">
+                    <img src="https://images.unsplash.com/photo-1581090700227-4c4f50b4a88d?w=800" alt="Gesture Controlled Virtual Mouse and Voice Assistant">
+                </div>
+                <div class="container">
+                    <div class="project-detail text-center text-lg-left order-2">
+                        <div class="row no-gutters">
+                            <div class="col-10 offset-1 offset-lg-0 col-lg-4 animate-fade">
+                                <h6 class="project-heading">Gesture Controlled Virtual Mouse & Voice Assistant</h6>
+                                <p class="project-text">
+                                    Final Year Project developed in Python. Allows users to control the mouse using hand gestures and perform voice commands. 
+                                    Integrated computer vision and speech recognition in a full-stack web application.
+                                </p>
+                                <a href="#contact" class="btn btn-medium btn-rounded btn-trans-white scroll">View Project</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item-2: Portfolio Website Development -->
+            <div class="item project-area">
+                <div class="project-img order-1">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800" alt="Portfolio Website Development">
+                </div>
+                <div class="container">
+                    <div class="project-detail text-center text-lg-left order-2">
+                        <div class="row no-gutters">
+                            <div class="col-10 offset-1 offset-lg-0 col-lg-4 animate-fade">
+                                <h6 class="project-heading">Portfolio Website Development</h6>
+                                <p class="project-text">
+                                    Designed and developed a responsive portfolio website using HTML, CSS, JavaScript, and Django to showcase skills, projects, and certifications.
+                                    Focused on modern UI/UX and mobile-first design principles.
+                                </p>
+                                <a href="#contact" class="btn btn-medium btn-rounded btn-trans-white scroll">View Project</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item-3: Airline Management Database -->
+            <div class="item project-area">
+                <div class="project-img order-1">
+                    <img src="https://images.unsplash.com/photo-1529078155058-5d716f45d604?w=800" alt="Airline Management Database">
+                </div>
+                <div class="container">
+                    <div class="project-detail text-center text-lg-left order-2">
+                        <div class="row no-gutters">
+                            <div class="col-10 offset-1 offset-lg-0 col-lg-4 animate-fade">
+                                <h6 class="project-heading">Airline Management Database</h6>
+                                <p class="project-text">
+                                    Built a database management system for airline booking and scheduling using MySQL and Python. 
+                                    Implemented CRUD operations, passenger data management, and booking history tracking.
+                                </p>
+                                <a href="#contact" class="btn btn-medium btn-rounded btn-trans-white scroll">View Project</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item-4: Tutorial Website using Django -->
+            <div class="item project-area">
+                <div class="project-img order-1">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800" alt="Tutorial Website using Django">
+                </div>
+                <div class="container">
+                    <div class="project-detail text-center text-lg-left order-2">
+                        <div class="row no-gutters">
+                            <div class="col-10 offset-1 offset-lg-0 col-lg-4 animate-fade">
+                                <h6 class="project-heading">Tutorial Website using Django</h6>
+                                <p class="project-text">
+                                    Created an educational website where users can browse and access tutorials. 
+                                    Built with Django framework, Python, HTML, and CSS, featuring dynamic content management.
+                                </p>
+                                <a href="#contact" class="btn btn-medium btn-rounded btn-trans-white scroll">View Project</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Navigation Arrows -->
+        <div class="project-links-left d-none d-md-block">
+            <a class="customPrevBtn"><i class="las la-angle-left"></i></a>
+        </div>
+        <div class="project-links-right d-none d-md-block">
+            <a class="customNextBtn"><i class="las la-angle-right"></i></a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- END PORTFOLIO -->
+
+<!-- START TESTIMONIAL -->
+<section class="our-clients" id="testimonials">
+    <div class="container">
+        <div class="row wow fadeInUp" data-wow-duration="1.5s">
+            <div class="col-12 text-center">
+                <div class="heading-area">
+                    <span class="sub-heading text-red alt-font mb-2">{{customer.c_title}}</span>
+                    <h4 class="heading main-font">{{customer.c_desc}}</h4>
+                </div>
+            </div>
+            <div class="owl-testimonial owl-carousel owl-theme">
+                <!-- Item-1 -->
+                 {% for cust in customer %}
+                <div class="item">
+                    <div class="testimonial-box">
+                        <div class="quote_box">
+                            <i class="{{cust.quote_icon}}"></i>
+                        </div>
+                        <p class="info infot_margin text">{{cust.testi_desc}}</p>
+
+                        <div class="testimonial_img">
+                            <img src="portfolio/img/testimonial1.png" alt="testimonial picture">
+                        </div>
+                        <div class="text1">
+                            <p class="testimonial_name">{{cust.testi_name}}</p>
+                            <p class="info text-red">{{cust.testi_info}}</p>
+                        </div>
+
+                    </div>
+                </div>
+                <!-- Item-2 -->
+                
+                <!-- Item-3 -->
+                
+                <!-- Item-4 -->
+                 {% endfor%}
+                
+            </div>
+        </div>
+    </div>
+</section>
+<!-- END TESTIMONIAL -->
+
+<!-- START CLIENTS -->
+<section class="clients pt-0">
+    <div class="container">
+        <div class="row align-items-center">
+            
+            <!-- Skills Text -->
+            <div class="col-12 col-md-6">
+                <div class="clients-area">
+                    <span class="sub-heading text-red alt-font">They love my work</span>
+                    <h4 class="heading main-font my-4">Skills I Have Worked With</h4>
+                    <p class="sub-para alt-font">
+                        I have learned and practiced multiple technologies to build modern, responsive, and user-friendly web applications.
+                        These skills allow me to create complete solutions—from the design phase to deployment.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Skills Logos -->
+            <div class="col-12 col-md-6">
+                <div class="row">
+                    <div class="col-12 col-md-4 text-center">
+                        <div class="pt-5 pt-md-0">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" width="80">
+                        </div>
+                        <div class="py-5">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" width="80">
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4 text-center">
+                        <div>
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" width="80">
+                        </div>
+                        <div class="py-5">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" width="80">
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4 text-center">
+                        <div>
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django" width="80">
+                        </div>
+                        <div class="py-5">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" width="80">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- END CLIENTS -->
+
+<!-- START CONTACT -->
+<section class="bg-red contact-sec" id="contact">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-3 text-center">
+                <div class="user-img"><img class="rounded-circle" alt="img"  src="{% static 'static/portfolio/img/contact-img.png' %} " ></div>
+                <h4 class="user-name">Amal Khalil</h4>
+                <p class="user-designation">{{settings.email}}</p>
+                <div class="footer-social side-icons d-flex justify-content-center">
+                    <a class="social-icon" href={{settings.facebook}}><i class="fab fa-facebook-f"></i></a>
+                    <a class="social-icon" href="javascript:void(0);"><i class="fab fa-twitter"></i></a>
+                    <a class="social-icon" href={{settings.linkedin}}><i class="fab fa-linkedin-in"></i></a>
+                    <a class="social-icon" href={{settings.instagram}}><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="col-12 col-md-9">
+                <div class="row">
+                    <div class="col-12" id="result"></div>
+                    <div class="col-12 col-md-6">
+                        <form class="row contact-form row-padding" id="contact-form-data">
+                            <div class="col-12">
+                                <input type="text" name="userName" placeholder="Name" class="form-control">
+                                <input type="text" name="userPhone" placeholder="Contact No" class="form-control">
+                                <input type="email" name="userEmail" placeholder="Email" class="form-control">
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-12 col-md-6 contact-form">
+                        <textarea class="form-control" name="userMessage" rows="6" placeholder="Type Your Message Here"></textarea>
+                        <a href="javascript:void(0);" class="btn btn-medium btn-rounded btn-black rounded-pill w-100 contact_btn main-font">Let’s Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}
